@@ -63,6 +63,8 @@ node mcp/server.mjs              # MCP server on stdio
 
 ### MCP
 
+The server speaks JSON-RPC 2.0 over stdio and over HTTP. Checked with the official MCP TypeScript SDK client: handshake, `tools/list`, and tool calls for both a positive and a negative verdict (`docs/mcp-client-check.md`, `scripts/mcp-check.mjs`).
+
 ```json
 {
   "mcpServers": {
