@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T19:52:10.661Z",
+  "generatedAt": "2026-12-11T19:57:13.238Z",
   "tuned": {
     "name": "tuned",
     "cases": 67,
@@ -97,8 +97,8 @@
       }
     ],
     "latency": {
-      "medianMs": 0.19,
-      "p95Ms": 1.17
+      "medianMs": 0.22,
+      "p95Ms": 1.37
     },
     "confusion": {},
     "failures": []
@@ -188,8 +188,8 @@
       }
     ],
     "latency": {
-      "medianMs": 0.13,
-      "p95Ms": 0.3
+      "medianMs": 0.12,
+      "p95Ms": 0.26
     },
     "confusion": {},
     "failures": []

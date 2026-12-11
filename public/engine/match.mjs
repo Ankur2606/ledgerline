@@ -16,14 +16,16 @@ export function findCandidates(rows, claim, opts = {}) {
   for (const row of rows) {
     const reasons = [];
     let score = 0;
+    let hasAmount = false;
+    let hasDescription = false;
     const rowUtrs = row.refs?.utr || [];
     const utrHit = rowUtrs.find((u) => claimUtrs.has(u));
     if (utrHit) { score += 0.95; reasons.push(`UTR ${utrHit} appears in both the claim and this row`); }
 
     if (claim.amount) {
-      if (row.amount === claim.amount) { score += 0.45; reasons.push('amount matches exactly'); }
+      if (row.amount === claim.amount) { score += 0.45; hasAmount = true; reasons.push('amount matches exactly'); }
       else if (amountClose(row.amount, claim.amount, Math.max(100, Math.round(claim.amount * 0.01)))) {
-        score += 0.28; reasons.push('amount matches within 1%');
+        score += 0.28; hasAmount = true; reasons.push('amount matches within 1%');
       }
     } else if (utrHit) {
       score += 0.0;
@@ -35,7 +37,7 @@ export function findCandidates(rows, claim, opts = {}) {
     }
 
     const sim = merchantText ? similarity(merchantText, row.narration) : 0;
-    if (sim >= 0.5) { score += Math.min(0.3, 0.3 * sim + 0.08); reasons.push('merchant/description words overlap'); }
+    if (sim >= 0.5) { score += Math.min(0.3, 0.3 * sim + 0.08); hasDescription = true; reasons.push('merchant/description words overlap'); }
 
     const rowVpas = (row.refs?.vpa || []).map(VPA_LOCAL);
     if (claimVpas.length && rowVpas.some((v) => claimVpas.includes(v))) {
@@ -46,6 +48,9 @@ export function findCandidates(rows, claim, opts = {}) {
     if (claim.saysCredited && row.direction === 'credit') { score += 0.08; reasons.push('a credit, which is what a received payment leaves behind'); }
     if (row.status && /fail|declin|revers|return/i.test(row.status)) { score += 0.2; reasons.push(`row status says "${row.status}"`); }
 
+    // A row that only shares a date with the claim is not evidence: require the
+    // amount, the reference or the description to line up before scoring it.
+    if (!utrHit && !hasAmount && !hasDescription) continue;
     if (score <= 0) continue;
     scored.push({ row, score: Math.min(1, +score.toFixed(3)), reasons });
   }

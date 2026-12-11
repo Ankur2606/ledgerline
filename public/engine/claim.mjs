@@ -14,7 +14,7 @@ const CREDITED_WORDS = [/received/i, /credited/i, /aa\s*gaya/i, /mil\s*gaya/i, /
 
 const CHANNELS = [
   ['atm', /atm|withdraw|cash|dispens/i],
-  ['upi', /upi|vpa|gpay|phonepe|paytm|bhim|@ybl|@ok/i],
+  ['upi', /upi|vpa|gpay|phonepe|paytm|bhim|@ybl|@ok|\butr\b|\brrn\b/i],
   ['card', /card|pos|swipe|visa|master/i],
   ['neft', /neft|imps|rtgs|bank\s+transfer/i],
 ];

@@ -167,7 +167,8 @@ async function runAgent() {
     }
     for (const t of data.trace) {
       const step = el('div', 'step');
-      step.appendChild(el('div', 'call', `${t.tool}(${Object.entries(t.args).filter(([, v]) => v !== undefined).map(([k, v]) => `${k}: ${typeof v === 'string' ? (v.length > 42 ? JSON.stringify(v.slice(0, 42) + '…') : JSON.stringify(v)) : v}`).join(', ')})`));
+      const shownArgs = Object.entries(t.args).filter(([k, v]) => v !== undefined && k !== 'statement_csv');
+      step.appendChild(el('div', 'call', `${t.tool}(${shownArgs.map(([k, v]) => `${k}: ${typeof v === 'string' ? (v.length > 46 ? JSON.stringify(v.slice(0, 46) + '…') : JSON.stringify(v)) : v}`).join(', ')})`));
       const summary = t.result?.status ? `${t.result.status} · ${t.result.confidence} confidence · ${t.result.evidence?.length || 0} evidence row(s)`
         : t.result?.ledger_id ? `ledger ${t.result.ledger_id} · ${t.result.rows} rows · covers ${t.result.covers?.from} → ${t.result.covers?.to}`
         : JSON.stringify(t.result).slice(0, 160);
@@ -328,6 +329,10 @@ async function renderEvals() {
   body.appendChild(card);
 
   $('#fact-accuracy').textContent = `${(acc * 100).toFixed(0)}%`;
+  const claimCount = document.querySelectorAll('#fact-accuracy + span');
+  if (claimCount[0]) claimCount[0].textContent = `accuracy on ${totalCases} labelled claims`;
+  const evalLede = document.querySelector('#evals .section-head p');
+  if (evalLede) evalLede.textContent = `${totalCases} labelled claims across ${t.formats.length + h.formats.length} statement layouts, every verdict checked against the answer a careful person would give. Two sets: one the matcher was built against, one written afterwards to see whether it generalised.`;
   $('#fact-latency').textContent = `${t.latency.medianMs} ms`;
   $('#fact-unsafe').textContent = `${(Math.max(t.unsafeRefundRate, h.unsafeRefundRate) * 100).toFixed(0)}%`;
 }

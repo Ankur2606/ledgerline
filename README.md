@@ -4,6 +4,9 @@
 
 Built for [Agent Stack 48](https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-hackathon) (Track 02: Tools & Toolkits for AI Agents).
 
+- Live playground: https://ledgerline-mcp.netlify.app
+- Hosted MCP endpoint: https://ledgerline-mcp.netlify.app/mcp
+
 ```
 customer:  "I paid ₹1,499 on 14 Nov but the order failed, please refund. UTR 402318765401"
 ledgerline: refund_owed · confidence medium
@@ -104,12 +107,14 @@ The engine is dependency-free and isomorphic: the same files run in the browser 
 
 ## Evals
 
-111 labelled claims, five statement layouts, every verdict compared against the answer a careful person would give.
+89 labelled claims, six statement layouts, every verdict compared against the answer a careful person would give.
 
 | Set | Runs | Accuracy | Refund promised with no evidence | Money case missed |
 | --- | --- | --- | --- | --- |
-| Tuned (67 claims × 4 layouts) | 268 | 100% | 0% | 0% |
-| Held out (22 claims × 2 layouts) | 44 | 100% | 0% | 0% |
+| Tuned (67 claims x 4 layouts) | 268 | 100% | 0% | 0% |
+| Held out (22 claims x 2 layouts) | 44 | 100% | 0% | 0% |
+
+Median verdict: 0.22 ms. It is a rule engine, so the number is boring and that is the point.
 
 Honest notes:
 

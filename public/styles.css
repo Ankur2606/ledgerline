@@ -257,11 +257,17 @@ footer a:hover { color: var(--text); }
 
 @media (max-width: 560px) {
   .wrap { width: calc(100% - 32px); }
+  #engine-pill { display: none; }
+  .evidence thead { display: none; }
+  .evidence table, .evidence tbody, .evidence tr, .evidence td { display: block; width: 100%; }
+  .evidence tr { padding: 10px 0; border-top: 1px solid rgba(255,255,255,.06); }
+  .evidence td { border: 0; padding: 0; }
+  .evidence td:nth-child(1), .evidence td:nth-child(2), .evidence td:nth-child(3) { display: inline-block; margin-right: 10px; }
+  .evidence td:nth-child(4) { padding-top: 6px; }
   .row { grid-template-columns: 1fr; }
   .facts { grid-template-columns: 1fr; gap: 12px; }
   .eval-grid, .steps { grid-template-columns: 1fr; }
   .bar-row { grid-template-columns: 130px 1fr 46px; }
   .verdict-amount { font-size: 1.7rem; }
   .nav-inner { height: 58px; }
-  .evidence th:nth-child(4), .evidence td:nth-child(4) { display: none; }
 }

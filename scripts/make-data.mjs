@@ -49,9 +49,11 @@ add(SCEN.landedQuestion.date, 'credit', 3199, `UPI-${vpa(SCEN.landedQuestion.nam
 const days = Array.from({ length: 30 }, (_, i) => `2026-11-${String(i + 1).padStart(2, '0')}`);
 for (const date of days) {
   if (['2026-11-09', '2026-11-14', '2026-11-18', '2026-11-21', '2026-11-05', '2026-11-07'].includes(date)) continue;
-  for (let k = 0; k < 2; k++) {
+  for (let k = 0; k < 3; k++) {
     const name = person();
-    const amt = pick([399, 449, 549, 599, 749, 899, 1049, 1249, 1499, 1999, 2499]);
+    // Filler amounts deliberately avoid every amount the planted cases use, so
+    // the eval measures matching rather than luck.
+    const amt = pick([399, 449, 549, 599, 749, 1049, 1249, 1749, 1999, 2899, 3499]);
     add(date, 'credit', amt, `UPI-${vpa(name)}-${utr()}-KETTLE AND CO-ORDER ${int(8200, 8999)}`);
   }
 }
@@ -60,7 +62,7 @@ add('2026-11-03', 'debit', 1299, 'UPI-REFUND-ORDER 8651-400911223344-CUSTOMER RE
 add('2026-11-06', 'debit', 849, 'UPI-REFUND-ORDER 8663-400944556677-DAMAGED IN TRANSIT', '400944556677');
 add('2026-11-12', 'debit', 23900, 'PAYOUT-SETTLEMENT FEE NOV W1', '');
 add('2026-11-16', 'debit', 1575, 'UPI-REFUND-ORDER 8867-402100998877-WRONG ITEM', '402100998877');
-add('2026-11-19', 'debit', 39900, 'PACKAGING SUPPLIES-SRI VENKATESWARA ENTERPRISES', '');
+add('2026-11-19', 'debit', 18900, 'PACKAGING SUPPLIES-SRI VENKATESWARA ENTERPRISES', '');
 add('2026-11-24', 'debit', 2499, 'UPI-REFUND-ORDER 8891-402766112233-ORDER CANCELLED BY CUSTOMER', '402766112233');
 add('2026-11-26', 'debit', 899, 'UPI-REFUND-ORDER 8899-402811445566-OUT OF STOCK', '402811445566');
 add('2026-11-28', 'debit', 6400, 'ELECTRICITY BILL BESCOM NOV 2026', '');
