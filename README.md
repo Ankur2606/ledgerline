@@ -5,6 +5,7 @@
 Built for [Agent Stack 48](https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-hackathon) (Track 02: Tools & Toolkits for AI Agents).
 
 - Live playground: https://ledgerline-mcp.netlify.app
+- Demo video (52s, narrated): https://ledgerline-mcp.netlify.app/ledgerline-demo.mp4
 - Hosted MCP endpoint: https://ledgerline-mcp.netlify.app/mcp
 
 ```
@@ -140,6 +141,16 @@ tests/         node:test suite
 ## Rules cited
 
 Turnaround times come from RBI/2019-20/67, DPSS.CO.PD No.629/02.01.014/2019-20 dated 20 September 2019, *Harmonisation of Turn Around Time (TAT) and customer compensation for failed transactions using authorised Payment Systems*, effective 15 October 2019: UPI merchant payment not confirmed T+5, UPI funds transfer not credited T+1, IMPS T+1, ATM cash not dispensed T+5, ₹100 a day of compensation beyond the deadline.
+
+## What a submission needs, and where it is
+
+| Part | Where |
+| --- | --- |
+| Working project | https://ledgerline-mcp.netlify.app |
+| Public repo | https://github.com/Ankur2606/ledgerline |
+| Demo video | https://ledgerline-mcp.netlify.app/ledgerline-demo.mp4 |
+| Cover image | `press/cover-1200x630.png` |
+| Architecture | the section above, plus `core/` which is small enough to read |
 
 ## Limitations
 
