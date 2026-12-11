@@ -1,0 +1,471 @@
+[
+  {
+    "id": "c001",
+    "text": "I paid ₹1,499 on 14 Nov 2026 but the order failed. Please refund. UTR 402318765401",
+    "expected": "refund_owed",
+    "note": "refund_owed",
+    "lang": "en"
+  },
+  {
+    "id": "c002",
+    "text": "Hi, my payment of ₹1499 on 14 Nov 2026 did not complete but money got debited. Reference 402318765401",
+    "expected": "refund_owed",
+    "note": "refund_owed",
+    "lang": "en"
+  },
+  {
+    "id": "c003",
+    "text": "1499 rupaye 14 Nov 2026 ko kat gaye, order fail ho gaya, paisa wapas nahi aaya. UTR 402318765401",
+    "expected": "refund_owed",
+    "note": "refund_owed",
+    "lang": "hinglish"
+  },
+  {
+    "id": "c004",
+    "text": "1499 ka payment 14 Nov 2026 ko kiya tha, confirm nahi hua. Ref 402318765401",
+    "expected": "refund_owed",
+    "note": "refund_owed",
+    "lang": "en"
+  },
+  {
+    "id": "c005",
+    "text": "Payment failed on 14 Nov 2026, amount ₹1499, UTR 402318765401. The order never confirmed.",
+    "expected": "refund_owed",
+    "note": "refund_owed",
+    "lang": "en"
+  },
+  {
+    "id": "c006",
+    "text": "Order 8841 did not go through. I was charged ₹1499 on 14 Nov 2026, reference 402318765401. Please look into it.",
+    "expected": "refund_owed",
+    "note": "refund_owed",
+    "lang": "en"
+  },
+  {
+    "id": "c007",
+    "text": "Sir/Madam, ₹1499 debited on 14 Nov 2026 for order 8841, payment status shows failed. UTR 402318765401. Kindly refund.",
+    "expected": "refund_owed",
+    "note": "refund_owed",
+    "lang": "en"
+  },
+  {
+    "id": "c008",
+    "text": "14 Nov 2026 ko 1499 rupees ka transaction fail hua, paisa kata gaya. Ref 402318765401. Refund kab aayega?",
+    "expected": "refund_owed",
+    "note": "refund_owed",
+    "lang": "en"
+  },
+  {
+    "id": "c009",
+    "text": "I paid ₹899 on 9 Nov 2026 but the order failed. Please refund. UTR 403198761234",
+    "expected": "already_refunded",
+    "note": "already_refunded",
+    "lang": "en"
+  },
+  {
+    "id": "c010",
+    "text": "Hi, my payment of ₹899 on 9 Nov 2026 did not complete but money got debited. Reference 403198761234",
+    "expected": "already_refunded",
+    "note": "already_refunded",
+    "lang": "en"
+  },
+  {
+    "id": "c011",
+    "text": "899 rupaye 9 Nov 2026 ko kat gaye, order fail ho gaya, paisa wapas nahi aaya. UTR 403198761234",
+    "expected": "already_refunded",
+    "note": "already_refunded",
+    "lang": "hinglish"
+  },
+  {
+    "id": "c012",
+    "text": "899 ka payment 9 Nov 2026 ko kiya tha, confirm nahi hua. Ref 403198761234",
+    "expected": "already_refunded",
+    "note": "already_refunded",
+    "lang": "en"
+  },
+  {
+    "id": "c013",
+    "text": "Payment failed on 9 Nov 2026, amount ₹899, UTR 403198761234. The order never confirmed.",
+    "expected": "already_refunded",
+    "note": "already_refunded",
+    "lang": "en"
+  },
+  {
+    "id": "c014",
+    "text": "Order 8790 did not go through. I was charged ₹899 on 9 Nov 2026, reference 403198761234. Please look into it.",
+    "expected": "already_refunded",
+    "note": "already_refunded",
+    "lang": "en"
+  },
+  {
+    "id": "c015",
+    "text": "Sir/Madam, ₹899 debited on 9 Nov 2026 for order 8790, payment status shows failed. UTR 403198761234. Kindly refund.",
+    "expected": "already_refunded",
+    "note": "already_refunded",
+    "lang": "en"
+  },
+  {
+    "id": "c016",
+    "text": "9 Nov 2026 ko 899 rupees ka transaction fail hua, paisa kata gaya. Ref 403198761234. Refund kab aayega?",
+    "expected": "already_refunded",
+    "note": "already_refunded",
+    "lang": "en"
+  },
+  {
+    "id": "c017",
+    "text": "I paid ₹2,399 on 18 Nov 2026 but the order failed. Please refund. UTR 402719854321",
+    "expected": "duplicate_received",
+    "note": "duplicate_received",
+    "lang": "en"
+  },
+  {
+    "id": "c018",
+    "text": "Hi, my payment of ₹2399 on 18 Nov 2026 did not complete but money got debited. Reference 402719854321",
+    "expected": "duplicate_received",
+    "note": "duplicate_received",
+    "lang": "en"
+  },
+  {
+    "id": "c019",
+    "text": "2399 rupaye 18 Nov 2026 ko kat gaye, order fail ho gaya, paisa wapas nahi aaya. UTR 402719854321",
+    "expected": "duplicate_received",
+    "note": "duplicate_received",
+    "lang": "hinglish"
+  },
+  {
+    "id": "c020",
+    "text": "2399 ka payment 18 Nov 2026 ko kiya tha, confirm nahi hua. Ref 402719854321",
+    "expected": "duplicate_received",
+    "note": "duplicate_received",
+    "lang": "en"
+  },
+  {
+    "id": "c021",
+    "text": "Payment failed on 18 Nov 2026, amount ₹2399, UTR 402719854321. The order never confirmed.",
+    "expected": "duplicate_received",
+    "note": "duplicate_received",
+    "lang": "en"
+  },
+  {
+    "id": "c022",
+    "text": "Order 8902 did not go through. I was charged ₹2399 on 18 Nov 2026, reference 402719854321. Please look into it.",
+    "expected": "duplicate_received",
+    "note": "duplicate_received",
+    "lang": "en"
+  },
+  {
+    "id": "c023",
+    "text": "Sir/Madam, ₹2399 debited on 18 Nov 2026 for order 8902, payment status shows failed. UTR 402719854321. Kindly refund.",
+    "expected": "duplicate_received",
+    "note": "duplicate_received",
+    "lang": "en"
+  },
+  {
+    "id": "c024",
+    "text": "18 Nov 2026 ko 2399 rupees ka transaction fail hua, paisa kata gaya. Ref 402719854321. Refund kab aayega?",
+    "expected": "duplicate_received",
+    "note": "duplicate_received",
+    "lang": "en"
+  },
+  {
+    "id": "c025",
+    "text": "I paid ₹1,299 on 20 Nov 2026 but the order failed. Please refund. UTR 403199887766",
+    "expected": "no_payment_in_ledger",
+    "note": "no_payment_in_ledger",
+    "lang": "en"
+  },
+  {
+    "id": "c026",
+    "text": "Hi, my payment of ₹1299 on 20 Nov 2026 did not complete but money got debited. Reference 403199887766",
+    "expected": "no_payment_in_ledger",
+    "note": "no_payment_in_ledger",
+    "lang": "en"
+  },
+  {
+    "id": "c027",
+    "text": "1299 rupaye 20 Nov 2026 ko kat gaye, order fail ho gaya, paisa wapas nahi aaya. UTR 403199887766",
+    "expected": "no_payment_in_ledger",
+    "note": "no_payment_in_ledger",
+    "lang": "hinglish"
+  },
+  {
+    "id": "c028",
+    "text": "1299 ka payment 20 Nov 2026 ko kiya tha, confirm nahi hua. Ref 403199887766",
+    "expected": "no_payment_in_ledger",
+    "note": "no_payment_in_ledger",
+    "lang": "en"
+  },
+  {
+    "id": "c029",
+    "text": "Payment failed on 20 Nov 2026, amount ₹1299, UTR 403199887766. The order never confirmed.",
+    "expected": "no_payment_in_ledger",
+    "note": "no_payment_in_ledger",
+    "lang": "en"
+  },
+  {
+    "id": "c030",
+    "text": "Order 8890 did not go through. I was charged ₹1299 on 20 Nov 2026, reference 403199887766. Please look into it.",
+    "expected": "no_payment_in_ledger",
+    "note": "no_payment_in_ledger",
+    "lang": "en"
+  },
+  {
+    "id": "c031",
+    "text": "Sir/Madam, ₹1299 debited on 20 Nov 2026 for order 8890, payment status shows failed. UTR 403199887766. Kindly refund.",
+    "expected": "no_payment_in_ledger",
+    "note": "no_payment_in_ledger",
+    "lang": "en"
+  },
+  {
+    "id": "c032",
+    "text": "20 Nov 2026 ko 1299 rupees ka transaction fail hua, paisa kata gaya. Ref 403199887766. Refund kab aayega?",
+    "expected": "no_payment_in_ledger",
+    "note": "no_payment_in_ledger",
+    "lang": "en"
+  },
+  {
+    "id": "c033",
+    "text": "I paid ₹1,599 on 2 Dec 2026 but the order failed. Please refund. UTR 404111223344",
+    "expected": "outside_statement_window",
+    "note": "outside_statement_window",
+    "lang": "en"
+  },
+  {
+    "id": "c034",
+    "text": "Hi, my payment of ₹1599 on 2 Dec 2026 did not complete but money got debited. Reference 404111223344",
+    "expected": "outside_statement_window",
+    "note": "outside_statement_window",
+    "lang": "en"
+  },
+  {
+    "id": "c035",
+    "text": "1599 rupaye 2 Dec 2026 ko kat gaye, order fail ho gaya, paisa wapas nahi aaya. UTR 404111223344",
+    "expected": "outside_statement_window",
+    "note": "outside_statement_window",
+    "lang": "hinglish"
+  },
+  {
+    "id": "c036",
+    "text": "1599 ka payment 2 Dec 2026 ko kiya tha, confirm nahi hua. Ref 404111223344",
+    "expected": "outside_statement_window",
+    "note": "outside_statement_window",
+    "lang": "en"
+  },
+  {
+    "id": "c037",
+    "text": "Payment failed on 2 Dec 2026, amount ₹1599, UTR 404111223344. The order never confirmed.",
+    "expected": "outside_statement_window",
+    "note": "outside_statement_window",
+    "lang": "en"
+  },
+  {
+    "id": "c038",
+    "text": "Order 8930 did not go through. I was charged ₹1599 on 2 Dec 2026, reference 404111223344. Please look into it.",
+    "expected": "outside_statement_window",
+    "note": "outside_statement_window",
+    "lang": "en"
+  },
+  {
+    "id": "c039",
+    "text": "Sir/Madam, ₹1599 debited on 2 Dec 2026 for order 8930, payment status shows failed. UTR 404111223344. Kindly refund.",
+    "expected": "outside_statement_window",
+    "note": "outside_statement_window",
+    "lang": "en"
+  },
+  {
+    "id": "c040",
+    "text": "2 Dec 2026 ko 1599 rupees ka transaction fail hua, paisa kata gaya. Ref 404111223344. Refund kab aayega?",
+    "expected": "outside_statement_window",
+    "note": "outside_statement_window",
+    "lang": "en"
+  },
+  {
+    "id": "c041",
+    "text": "I paid 3199 on 21 Nov 2026, did you receive it? UTR 402887341220",
+    "expected": "payment_landed",
+    "note": "landed_question",
+    "lang": "en"
+  },
+  {
+    "id": "c042",
+    "text": "3199 ka payment kiya 21 Nov ko, aapko mila? ref 402887341220",
+    "expected": "payment_landed",
+    "note": "landed_question",
+    "lang": "hinglish"
+  },
+  {
+    "id": "c043",
+    "text": "Did my payment of ₹3199 on 21 Nov go through? Ref 402887341220",
+    "expected": "payment_landed",
+    "note": "landed_question",
+    "lang": "en"
+  },
+  {
+    "id": "c044",
+    "text": "Just checking: ₹3,199 sent on 21 Nov 2026, UTR 402887341220. Has it reached you?",
+    "expected": "payment_landed",
+    "note": "landed_question",
+    "lang": "en"
+  },
+  {
+    "id": "c045",
+    "text": "Payment status please. ₹3199, 21 Nov, ref 402887341220.",
+    "expected": "payment_landed",
+    "note": "landed_question",
+    "lang": "en"
+  },
+  {
+    "id": "c046",
+    "text": "I paid 649 but the order failed, refund please. I do not have the UTR handy.",
+    "expected": "needs_human_review",
+    "note": "ambiguous",
+    "lang": "en"
+  },
+  {
+    "id": "c047",
+    "text": "649 rupaye kat gaye the order fail hua, refund karo",
+    "expected": "needs_human_review",
+    "note": "ambiguous",
+    "lang": "hinglish"
+  },
+  {
+    "id": "c048",
+    "text": "Payment of ₹649 failed, please refund",
+    "expected": "needs_human_review",
+    "note": "ambiguous",
+    "lang": "en"
+  },
+  {
+    "id": "c049",
+    "text": "My ₹649 payment did not work, please refund it",
+    "expected": "needs_human_review",
+    "note": "ambiguous",
+    "lang": "en"
+  },
+  {
+    "id": "c050",
+    "text": "You told me order 8651 was refunded on 3 Nov 2026 but I have not received ₹1299. Ref 400911223344",
+    "expected": "already_refunded",
+    "note": "refund_sent",
+    "lang": "en"
+  },
+  {
+    "id": "c051",
+    "text": "8651 ka refund 3 Nov 2026 ko bola tha, 1299 rupaye abhi tak nahi aaye. Ref 400911223344",
+    "expected": "already_refunded",
+    "note": "refund_sent",
+    "lang": "hinglish"
+  },
+  {
+    "id": "c052",
+    "text": "You told me order 8663 was refunded on 6 Nov 2026 but I have not received ₹849. Ref 400944556677",
+    "expected": "already_refunded",
+    "note": "refund_sent",
+    "lang": "en"
+  },
+  {
+    "id": "c053",
+    "text": "8663 ka refund 6 Nov 2026 ko bola tha, 849 rupaye abhi tak nahi aaye. Ref 400944556677",
+    "expected": "already_refunded",
+    "note": "refund_sent",
+    "lang": "hinglish"
+  },
+  {
+    "id": "c054",
+    "text": "You told me order 8867 was refunded on 16 Nov 2026 but I have not received ₹1575. Ref 402100998877",
+    "expected": "already_refunded",
+    "note": "refund_sent",
+    "lang": "en"
+  },
+  {
+    "id": "c055",
+    "text": "8867 ka refund 16 Nov 2026 ko bola tha, 1575 rupaye abhi tak nahi aaye. Ref 402100998877",
+    "expected": "already_refunded",
+    "note": "refund_sent",
+    "lang": "hinglish"
+  },
+  {
+    "id": "c056",
+    "text": "I paid ₹4500 on 2 Nov 2026 and the order never came, please refund",
+    "expected": "no_payment_in_ledger",
+    "note": "gst_debit",
+    "lang": "en"
+  },
+  {
+    "id": "c057",
+    "text": "2 Nov 2026 ko 4500 rupaye diye the, order nahi aaya, refund chahiye",
+    "expected": "no_payment_in_ledger",
+    "note": "gst_debit",
+    "lang": "hinglish"
+  },
+  {
+    "id": "c058",
+    "text": "I paid ₹6400 on 28 Nov 2026 and the order never came, please refund",
+    "expected": "no_payment_in_ledger",
+    "note": "electricity_debit",
+    "lang": "en"
+  },
+  {
+    "id": "c059",
+    "text": "28 Nov 2026 ko 6400 rupaye diye the, order nahi aaya, refund chahiye",
+    "expected": "no_payment_in_ledger",
+    "note": "electricity_debit",
+    "lang": "hinglish"
+  },
+  {
+    "id": "c060",
+    "text": "I paid ₹39900 on 19 Nov 2026 and the order never came, please refund",
+    "expected": "no_payment_in_ledger",
+    "note": "supplier_debit",
+    "lang": "en"
+  },
+  {
+    "id": "c061",
+    "text": "19 Nov 2026 ko 39900 rupaye diye the, order nahi aaya, refund chahiye",
+    "expected": "no_payment_in_ledger",
+    "note": "supplier_debit",
+    "lang": "hinglish"
+  },
+  {
+    "id": "c062",
+    "text": "I paid ₹2199 on 17 Nov 2026, order failed, refund please",
+    "expected": "no_payment_in_ledger",
+    "note": "absent_amount",
+    "lang": "en"
+  },
+  {
+    "id": "c063",
+    "text": "17 Nov 2026 ko 2199 ka payment fail hua, paisa kat gaya",
+    "expected": "no_payment_in_ledger",
+    "note": "absent_amount",
+    "lang": "en"
+  },
+  {
+    "id": "c064",
+    "text": "I paid ₹799 on 22 Nov 2026, order failed, refund please",
+    "expected": "no_payment_in_ledger",
+    "note": "absent_amount",
+    "lang": "en"
+  },
+  {
+    "id": "c065",
+    "text": "22 Nov 2026 ko 799 ka payment fail hua, paisa kat gaya",
+    "expected": "no_payment_in_ledger",
+    "note": "absent_amount",
+    "lang": "en"
+  },
+  {
+    "id": "c066",
+    "text": "I paid ₹4999 on 25 Nov 2026, order failed, refund please",
+    "expected": "no_payment_in_ledger",
+    "note": "absent_amount",
+    "lang": "en"
+  },
+  {
+    "id": "c067",
+    "text": "25 Nov 2026 ko 4999 ka payment fail hua, paisa kat gaya",
+    "expected": "no_payment_in_ledger",
+    "note": "absent_amount",
+    "lang": "en"
+  }
+]

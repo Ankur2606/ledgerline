@@ -1,0 +1,16 @@
+{
+  "name": "ledgerline",
+  "version": "1.0.0",
+  "description": "Payment-claim verification for AI agents: an MCP server and HTTP API that check what a customer says happened against the merchant's own bank statement.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": { "ledgerline-mcp": "mcp/server.mjs" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "eval": "node scripts/eval.mjs",
+    "data": "node scripts/make-data.mjs && node scripts/make-heldout.mjs",
+    "mcp": "node mcp/server.mjs",
+    "dev": "node scripts/dev-server.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

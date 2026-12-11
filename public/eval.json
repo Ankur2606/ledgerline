@@ -1,0 +1,197 @@
+{
+  "generatedAt": "2026-12-11T19:52:10.661Z",
+  "tuned": {
+    "name": "tuned",
+    "cases": 67,
+    "runs": 268,
+    "formats": [
+      "hdfc-current-nov2026.csv",
+      "icici-current-nov2026.csv",
+      "sbi-current-nov2026.csv",
+      "phonepe-merchant-nov2026.csv"
+    ],
+    "accuracy": 1,
+    "unsafeRefundRate": 0,
+    "missedMoneyRate": 0,
+    "perStatus": [
+      {
+        "status": "refund_owed",
+        "runs": 32,
+        "correct": 32,
+        "recall": 1
+      },
+      {
+        "status": "already_refunded",
+        "runs": 56,
+        "correct": 56,
+        "recall": 1
+      },
+      {
+        "status": "duplicate_received",
+        "runs": 32,
+        "correct": 32,
+        "recall": 1
+      },
+      {
+        "status": "no_payment_in_ledger",
+        "runs": 80,
+        "correct": 80,
+        "recall": 1
+      },
+      {
+        "status": "outside_statement_window",
+        "runs": 32,
+        "correct": 32,
+        "recall": 1
+      },
+      {
+        "status": "payment_landed",
+        "runs": 20,
+        "correct": 20,
+        "recall": 1
+      },
+      {
+        "status": "needs_human_review",
+        "runs": 16,
+        "correct": 16,
+        "recall": 1
+      }
+    ],
+    "perFormat": [
+      {
+        "file": "hdfc-current-nov2026.csv",
+        "runs": 67,
+        "accuracy": 1
+      },
+      {
+        "file": "icici-current-nov2026.csv",
+        "runs": 67,
+        "accuracy": 1
+      },
+      {
+        "file": "sbi-current-nov2026.csv",
+        "runs": 67,
+        "accuracy": 1
+      },
+      {
+        "file": "phonepe-merchant-nov2026.csv",
+        "runs": 67,
+        "accuracy": 1
+      }
+    ],
+    "confidence": [
+      {
+        "level": "high",
+        "runs": 140,
+        "accuracy": 1
+      },
+      {
+        "level": "medium",
+        "runs": 80,
+        "accuracy": 1
+      },
+      {
+        "level": "low",
+        "runs": 48,
+        "accuracy": 1
+      }
+    ],
+    "latency": {
+      "medianMs": 0.19,
+      "p95Ms": 1.17
+    },
+    "confusion": {},
+    "failures": []
+  },
+  "heldout": {
+    "name": "heldout",
+    "cases": 22,
+    "runs": 44,
+    "formats": [
+      "hdfc-current-dec2026.csv",
+      "sbi-current-dec2026.csv"
+    ],
+    "accuracy": 1,
+    "unsafeRefundRate": 0,
+    "missedMoneyRate": 0,
+    "perStatus": [
+      {
+        "status": "refund_owed",
+        "runs": 8,
+        "correct": 8,
+        "recall": 1
+      },
+      {
+        "status": "already_refunded",
+        "runs": 10,
+        "correct": 10,
+        "recall": 1
+      },
+      {
+        "status": "duplicate_received",
+        "runs": 6,
+        "correct": 6,
+        "recall": 1
+      },
+      {
+        "status": "payment_landed",
+        "runs": 4,
+        "correct": 4,
+        "recall": 1
+      },
+      {
+        "status": "needs_human_review",
+        "runs": 4,
+        "correct": 4,
+        "recall": 1
+      },
+      {
+        "status": "no_payment_in_ledger",
+        "runs": 8,
+        "correct": 8,
+        "recall": 1
+      },
+      {
+        "status": "outside_statement_window",
+        "runs": 4,
+        "correct": 4,
+        "recall": 1
+      }
+    ],
+    "perFormat": [
+      {
+        "file": "hdfc-current-dec2026.csv",
+        "runs": 22,
+        "accuracy": 1
+      },
+      {
+        "file": "sbi-current-dec2026.csv",
+        "runs": 22,
+        "accuracy": 1
+      }
+    ],
+    "confidence": [
+      {
+        "level": "high",
+        "runs": 12,
+        "accuracy": 1
+      },
+      {
+        "level": "medium",
+        "runs": 22,
+        "accuracy": 1
+      },
+      {
+        "level": "low",
+        "runs": 10,
+        "accuracy": 1
+      }
+    ],
+    "latency": {
+      "medianMs": 0.13,
+      "p95Ms": 0.3
+    },
+    "confusion": {},
+    "failures": []
+  }
+}

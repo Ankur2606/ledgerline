@@ -1,0 +1,134 @@
+[
+  {
+    "id": "h001",
+    "text": "order 9012 never came, 1899 cut from my account on 4 dec",
+    "expected": "refund_owed",
+    "note": "owed"
+  },
+  {
+    "id": "h002",
+    "text": "maine 4 dec ko 1899 bheja tha order fail hua, refund do",
+    "expected": "refund_owed",
+    "note": "owed"
+  },
+  {
+    "id": "h003",
+    "text": "₹1899 debited 04/12/2026, no order confirmation received. UTR 411882340012",
+    "expected": "refund_owed",
+    "note": "owed"
+  },
+  {
+    "id": "h004",
+    "text": "paid 1899 on 4th December, order did not go through, please return my money",
+    "expected": "refund_owed",
+    "note": "owed"
+  },
+  {
+    "id": "h005",
+    "text": "refund of 749 was promised on 3 dec, still nothing in my account. UTR 411772003344",
+    "expected": "already_refunded",
+    "note": "refunded"
+  },
+  {
+    "id": "h006",
+    "text": "749 ka refund 3 dec ko bola tha, nahi aaya abhi tak",
+    "expected": "already_refunded",
+    "note": "refunded"
+  },
+  {
+    "id": "h007",
+    "text": "you said order 9004 refunded on 3 Dec but money not credited. ref 411772003344",
+    "expected": "already_refunded",
+    "note": "refunded"
+  },
+  {
+    "id": "h008",
+    "text": "i was charged twice, 4299 each, on 8 december. UTRs 412199004411 and 412199004455",
+    "expected": "duplicate_received",
+    "note": "duplicate"
+  },
+  {
+    "id": "h009",
+    "text": "4299 do baar kat gaya 8 dec ko, ek wapas karo",
+    "expected": "duplicate_received",
+    "note": "duplicate"
+  },
+  {
+    "id": "h010",
+    "text": "Two debits of ₹4299 on 08/12/2026 for the same order. Ref 412199004411",
+    "expected": "duplicate_received",
+    "note": "duplicate"
+  },
+  {
+    "id": "h011",
+    "text": "did you get 2599 sent on 9 dec? ref 412233110099",
+    "expected": "payment_landed",
+    "note": "landed"
+  },
+  {
+    "id": "h012",
+    "text": "2599 9 dec ko bheja, mila kya? UTR 412233110099",
+    "expected": "payment_landed",
+    "note": "landed"
+  },
+  {
+    "id": "h013",
+    "text": "i paid 999, it failed, refund please. no utr",
+    "expected": "needs_human_review",
+    "note": "ambiguous"
+  },
+  {
+    "id": "h014",
+    "text": "999 rupaye kat gaye the, order fail, refund karo (date yaad nahi)",
+    "expected": "needs_human_review",
+    "note": "ambiguous"
+  },
+  {
+    "id": "h015",
+    "text": "my refund of 949 from order 9041 has not arrived. ref 412288776655",
+    "expected": "already_refunded",
+    "note": "refund_sent"
+  },
+  {
+    "id": "h016",
+    "text": "949 ka refund order 9041 ka nahi aaya, 10 dec ko bola tha",
+    "expected": "already_refunded",
+    "note": "refund_sent"
+  },
+  {
+    "id": "h017",
+    "text": "paid 5120 on 11 dec for order, no delivery, refund",
+    "expected": "no_payment_in_ledger",
+    "note": "absent"
+  },
+  {
+    "id": "h018",
+    "text": "5120 rupaye 11 dec ko diye the order nahi aaya",
+    "expected": "no_payment_in_ledger",
+    "note": "absent"
+  },
+  {
+    "id": "h019",
+    "text": "i paid 3349 on 7 dec, order failed, refund please",
+    "expected": "no_payment_in_ledger",
+    "note": "absent"
+  },
+  {
+    "id": "h020",
+    "text": "3349 kat gaya 7 dec ko order fail, paisa wapas karo",
+    "expected": "no_payment_in_ledger",
+    "note": "absent"
+  },
+  {
+    "id": "h021",
+    "text": "payment of 1599 failed on 20 dec, refund please",
+    "expected": "outside_statement_window",
+    "note": "beyond"
+  },
+  {
+    "id": "h022",
+    "text": "20 dec ko 1599 kat gaya order fail hua",
+    "expected": "outside_statement_window",
+    "note": "beyond"
+  }
+]

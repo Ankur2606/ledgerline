@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ledgerline — evidence-backed payment answers for AI agents</title>
+<meta name="description" content="An MCP server and HTTP API that let an AI agent check a customer's payment claim against the merchant's own bank statement, with the statement row quoted as evidence." />
+<meta name="theme-color" content="#08090c" />
+<meta property="og:title" content="Ledgerline — payment claims, settled with evidence" />
+<meta property="og:description" content="Your support agent shouldn't guess whether the money arrived. Ledgerline gives agents read-only, evidence-backed access to the merchant's payment ledger." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2374e0b0'/%3E%3Cpath d='M9 21.5 14 10l4 7 2.5-4 2.5 8.5' stroke='%23082018' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><span class="mark"></span> ledgerline <small>mcp</small></a>
+    <nav class="nav-links">
+      <a href="#playground">Playground</a>
+      <a href="#agent">Agent</a>
+      <a href="#api">API</a>
+      <a href="#evals">Evals</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="pill" id="engine-pill">engine 1.0</span>
+      <a class="btn small" id="repo-link" href="https://github.com/Ankur2606/ledgerline" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <p class="eyebrow">MCP server · payment claims · built for India</p>
+      <h1>Your support agent shouldn't guess whether the money arrived.</h1>
+      <p class="lede">Ledgerline gives an AI agent read-only access to the merchant's own bank statement, and answers one question properly: is this customer's payment claim supported by a row in the ledger, and what does the business owe? Every verdict quotes the row behind it.</p>
+      <div class="cta">
+        <a class="btn primary" href="#playground">Try a claim</a>
+        <a class="btn" href="#api">Connect it to your agent</a>
+      </div>
+      <ul class="facts">
+        <li><b id="fact-accuracy">—</b><span>accuracy on 111 labelled claims</span></li>
+        <li><b id="fact-latency">—</b><span>median verdict, no model call</span></li>
+        <li><b id="fact-unsafe">—</b><span>refunds promised on no evidence</span></li>
+      </ul>
+    </div>
+    <aside class="card hero-card" aria-label="Example verdict">
+      <div id="hero-verdict"></div>
+    </aside>
+  </section>
+
+  <section class="section" id="playground">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Playground</p>
+          <h2>Paste what the customer said. Get the row that decides it.</h2>
+        </div>
+        <p>The statement stays in this browser tab: the engine is plain JavaScript, so nothing is uploaded to answer a claim. Pick one of five sample statements, or drop in your own export.</p>
+      </div>
+      <div class="playground">
+        <div class="card panel reveal">
+          <div class="field">
+            <label for="statement-select">Statement</label>
+            <select id="statement-select"></select>
+          </div>
+          <div class="ledger-strip" id="ledger-strip"><span>loading statement…</span></div>
+          <div class="field" style="margin-top:20px">
+            <label for="claim-input">Customer message</label>
+            <textarea id="claim-input" placeholder="e.g. I paid ₹1,499 on 14 Nov but the order failed, please refund. UTR 402318765401"></textarea>
+          </div>
+          <div class="chips" id="claim-chips"></div>
+          <div class="row">
+            <div>
+              <label for="asof-input">Treat today as</label>
+              <input type="date" id="asof-input" />
+            </div>
+            <div style="display:flex;align-items:flex-end">
+              <button class="btn primary" id="verify-btn" style="width:100%">Check the claim</button>
+            </div>
+          </div>
+          <p class="hint">Hindi, Hinglish and English all parse. Add a UTR for the strongest match.</p>
+        </div>
+        <div class="card panel reveal" id="verdict-panel">
+          <div class="empty" id="verdict-empty">The verdict, the evidence rows, the RBI deadline and a ready reply appear here.</div>
+          <div id="verdict"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="agent">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Agent</p>
+          <h2>Watch an agent do it, tool call by tool call.</h2>
+        </div>
+        <p>This runs a real tool-use loop: the model reads the tool schemas, calls <code>ingest_statement</code>, then <code>verify_claim</code>, and writes the customer reply from the returned evidence. The trace below is what actually happened, not a recording.</p>
+      </div>
+      <div class="agent-grid">
+        <div class="card panel reveal">
+          <div class="field">
+            <label for="agent-claim">Customer message</label>
+            <textarea id="agent-claim"></textarea>
+          </div>
+          <button class="btn primary" id="agent-run" style="width:100%">Run the agent</button>
+          <p class="hint" id="agent-hint">Uses the statement selected in the playground.</p>
+        </div>
+        <div class="card panel reveal" id="agent-panel">
+          <div class="empty" id="agent-empty">Run the agent to see its tool calls and the reply it writes.</div>
+          <div class="trace" id="agent-trace"></div>
+          <div id="agent-answer"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="api">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">API &amp; MCP</p>
+          <h2>Four tools. One honest answer.</h2>
+        </div>
+        <p>Connect the MCP server to Claude Desktop, Cursor or any MCP client, or call the HTTP API directly. Both run the same engine as this page.</p>
+      </div>
+      <div class="card panel reveal">
+        <div class="api-tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="mcp">MCP server</button>
+          <button role="tab" aria-selected="false" data-tab="curl">HTTP API</button>
+          <button role="tab" aria-selected="false" data-tab="tools">Tool schemas</button>
+        </div>
+        <div class="code-head"><span id="code-name">claude_desktop_config.json</span><button class="btn small" id="copy-code">Copy</button></div>
+        <pre id="code-block"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="evals">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Evals</p>
+          <h2>Measured, including where it fails.</h2>
+        </div>
+        <p>111 labelled claims across five statement layouts, every verdict checked against the answer a careful person would give. Two sets: one the matcher was built against, one written afterwards to see whether it generalised.</p>
+      </div>
+      <div id="eval-body"></div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2>Deterministic where it counts.</h2>
+        </div>
+        <p>Matching, reversal detection and turnaround dates are rules in code, not a model's opinion. The model writes language; the engine decides whether money moved.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="card step-card"><span class="n">01</span><h3>Parse the export</h3><p>HDFC, ICICI, SBI and PhonePe layouts are detected from the header. Amounts go to paise, dates to ISO, UTRs and UPI handles are pulled out of the narration.</p></div>
+        <div class="card step-card"><span class="n">02</span><h3>Read the claim</h3><p>Amount, date window, reference, rail and failure language, in Hindi, Hinglish or English. Order numbers are not mistaken for amounts.</p></div>
+        <div class="card step-card"><span class="n">03</span><h3>Match, then check</h3><p>UTR exact, then amount and date, then description overlap. A payment is paired with its refund, a double payment with its twin.</p></div>
+        <div class="card step-card"><span class="n">04</span><h3>Decide and cite</h3><p>Seven verdicts, each with the rows used, the reasoning, the RBI turnaround deadline where it applies, and the next action a person must approve.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>Ledgerline · Apache-2.0 · built for Agent Stack 48</div>
+    <div><a href="#top">Back to top</a></div>
+  </div>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "statements": [
+    { "file": "hdfc-current-nov2026.csv", "bank": "HDFC Bank", "kind": "Current account CSV", "account": "XXXX4471", "month": "November 2026", "note": "65 rows, UPI collections and refunds" },
+    { "file": "icici-current-nov2026.csv", "bank": "ICICI Bank", "kind": "Current account CSV", "account": "XXXX4471", "month": "November 2026", "note": "Same month, ICICI layout" },
+    { "file": "sbi-current-nov2026.csv", "bank": "State Bank of India", "kind": "Current account CSV", "account": "XXXX4471", "month": "November 2026", "note": "Same month, SBI layout" },
+    { "file": "phonepe-merchant-nov2026.csv", "bank": "PhonePe for Business", "kind": "Merchant settlement export", "account": "kettle@ybl", "month": "November 2026", "note": "Same month, app export" },
+    { "file": "hdfc-current-dec2026.csv", "bank": "HDFC Bank", "kind": "Current account CSV", "account": "XXXX4471", "month": "December 2026", "note": "Held-out month, 46 rows" }
+  ],
+  "claims": [
+    { "label": "Money is with you, order failed", "text": "I paid ₹1,499 on 14 Nov 2026 but the order failed. Please refund. UTR 402318765401", "file": "hdfc-current-nov2026.csv", "asOf": "2026-12-01" },
+    { "label": "Refund already sent", "text": "You said order 8790 was refunded but ₹899 never reached me. Ref 403198761234", "file": "hdfc-current-nov2026.csv", "asOf": "2026-12-01" },
+    { "label": "Charged twice", "text": "I was charged twice, ₹2,399 each, on 18 Nov 2026. Ref 402719854321", "file": "hdfc-current-nov2026.csv", "asOf": "2026-12-01" },
+    { "label": "Payment never arrived", "text": "₹1,299 paid on 20 Nov 2026, order failed, refund please. UTR 403199887766", "file": "hdfc-current-nov2026.csv", "asOf": "2026-12-01" },
+    { "label": "Hinglish, no reference", "text": "649 rupaye kat gaye the order fail hua, refund karo", "file": "hdfc-current-nov2026.csv", "asOf": "2026-12-01" },
+    { "label": "Past the statement", "text": "Payment of ₹1,599 failed on 2 Dec 2026, refund please", "file": "hdfc-current-nov2026.csv", "asOf": "2026-12-01" },
+    { "label": "Just checking", "text": "I paid ₹3,199 on 21 Nov 2026, did you receive it? UTR 402887341220", "file": "hdfc-current-nov2026.csv", "asOf": "2026-12-01" },
+    { "label": "Debit only, never a payment in", "text": "I paid ₹4,500 on 2 Nov 2026 and the order never came", "file": "hdfc-current-nov2026.csv", "asOf": "2026-12-01" }
+  ]
+}
