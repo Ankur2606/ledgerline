@@ -24,6 +24,26 @@ const NEXT_ACTION = {
   needs_human_review: 'Two entries fit the claim. A person picks the right one before anyone answers the customer.',
 };
 
+// Who owes what, if anyone. A matcher says "a row exists"; a support team needs
+// "the business owes 1,499 rupees" or "nobody owes anything yet".
+function liabilityFor(status, claim, evidence, deadline, rule) {
+  const amount = evidence?.[0]?.amount ?? claim.amount ?? 0;
+  switch (status) {
+    case 'refund_owed':
+      return { party: 'the business', amount, action: 'Refund the customer and quote the original reference.', deadline: null, basis: 'The payment is in the business account and the order did not complete.' };
+    case 'duplicate_received':
+      return { party: 'the business', amount, action: 'Refund one of the two payments.', deadline: null, basis: 'Two payments of the same amount arrived for one order.' };
+    case 'already_refunded':
+      return { party: 'nobody', amount: 0, action: 'Nothing owed. Share the refund date and reference.', deadline: null, basis: 'A matching refund already left the account.' };
+    case 'payment_landed':
+      return { party: 'nobody', amount: 0, action: 'Nothing owed. Confirm the payment landed.', deadline: null, basis: 'The payment reached the business account and no failure was claimed.' };
+    case 'no_payment_in_ledger':
+      return { party: "the customer's bank", amount: claim.amount || 0, action: 'Auto-reverse the failed payment to the customer.', deadline: deadline || null, basis: rule ? `${rule.label}: ${rule.clause}` : 'The payment never reached this account, so the sending bank owes the reversal.' };
+    default:
+      return { party: 'unknown', amount: 0, action: 'A person decides before anyone is told what is owed.', deadline: null, basis: 'The evidence does not settle the claim.' };
+  }
+}
+
 export function buildVerdict({ status, claim, ledger, evidence = [], reasoning = [], confidence = 'low', rule, deadline, compensation, extra = {} }) {
   const requiresHuman = ['refund_owed', 'duplicate_received', 'needs_human_review'].includes(status);
   const v = {
@@ -67,6 +87,7 @@ export function buildVerdict({ status, claim, ledger, evidence = [], reasoning =
       } : null,
     };
   }
+  v.liability = liabilityFor(status, claim, v.evidence, deadline, rule);
   v.reply = replyFor(v);
   return v;
 }

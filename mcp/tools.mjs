@@ -1,6 +1,7 @@
 // Tool definitions for the MCP server. The descriptions are the contract: they
 // are what an agent reads before deciding to call anything.
 import { ingest, verify, findPayment } from '../core/ledger.mjs';
+import { appendEntry, verifyChain, findRepeat } from '../core/claimlog.mjs';
 import { formatINR } from '../core/normalize.mjs';
 import { RBI_CIRCULAR } from '../core/rules.mjs';
 
@@ -45,6 +46,24 @@ export const TOOL_DEFS = [
     },
   },
   {
+    name: 'adjudicate_claim',
+    description: 'Same decision as verify_claim, then record it in a hash chained claim log so the case can be proven later and repeat claims can be spotted. Returns the verdict, the log entry with its hash, any earlier claim for the same amount and date, and the chain state. Use this instead of verify_claim whenever the answer may be acted on or disputed.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        ledger_id: { type: 'string' },
+        claim: { type: 'string', description: 'The customer message, verbatim.' },
+        as_of: { type: 'string', description: 'Optional ISO date to treat as today.' },
+      },
+      required: ['ledger_id', 'claim'],
+    },
+  },
+  {
+    name: 'verify_claim_log',
+    description: 'Check a claim log has not been edited. Walks the hash chain and returns whether it verifies, how many entries it has, and the head hash.',
+    inputSchema: { type: 'object', properties: { ledger_id: { type: 'string' } }, required: ['ledger_id'] },
+  },
+  {
     name: 'ledger_stats',
     description: 'What this ledger can answer: number of rows, date coverage, totals in and out, and the formats it recognises. Call it before answering questions about a period the statement may not cover.',
     inputSchema: { type: 'object', properties: { ledger_id: { type: 'string' } }, required: ['ledger_id'] },
@@ -58,7 +77,7 @@ export function createStore() {
     put(ledger, label) {
       seq += 1;
       const id = `${ledger.id}-${seq}`;
-      ledgers.set(id, { ledger, label: label || null, loadedAt: new Date().toISOString() });
+      ledgers.set(id, { ledger, label: label || null, loadedAt: new Date().toISOString(), log: [] });
       if (ledgers.size > 50) ledgers.delete(ledgers.keys().next().value);
       return id;
     },
@@ -93,6 +112,24 @@ export function callTool(name, args = {}, store) {
     const entry = store.get(args.ledger_id);
     if (!entry) return { error: 'unknown ledger_id', hint: 'Call ingest_statement first.' };
     return { candidates: findPayment(entry.ledger, String(args.query || ''), { limit: args.limit || 5 }) };
+  }
+  if (name === 'adjudicate_claim') {
+    const entry = store.get(args.ledger_id);
+    if (!entry) return { error: 'unknown ledger_id', hint: 'Call ingest_statement first.' };
+    if (!args.claim) return { error: 'claim is required' };
+    const verdict = verify(entry.ledger, String(args.claim), { asOf: args.as_of });
+    const repeat = findRepeat(entry.log, verdict.claim);
+    return appendEntry(entry.log, verdict, { repeatOf: repeat ? repeat.index : null }).then(async (logged) => ({
+      verdict,
+      entry: logged,
+      repeat,
+      chain: await verifyChain(entry.log),
+    }));
+  }
+  if (name === 'verify_claim_log') {
+    const entry = store.get(args.ledger_id);
+    if (!entry) return { error: 'unknown ledger_id', hint: 'Call ingest_statement first.' };
+    return verifyChain(entry.log || []);
   }
   if (name === 'ledger_stats') {
     const entry = store.get(args.ledger_id);

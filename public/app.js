@@ -1,5 +1,6 @@
 import { ingest, verify } from './engine/ledger.mjs';
 import { formatINR } from './engine/normalize.mjs';
+import { appendEntry, verifyChain, findRepeat } from './engine/claimlog.mjs';
 
 const $ = (sel) => document.querySelector(sel);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
@@ -205,7 +206,8 @@ const CODE = {
 
 // or point any MCP client at the hosted server:
 // POST https://ledgerline.netlify.app/mcp
-// tools: ingest_statement, verify_claim, find_payment, ledger_stats`,
+// tools: ingest_statement, verify_claim, adjudicate_claim,
+//        verify_claim_log, find_payment, ledger_stats`,
   },
   curl: {
     name: 'curl',
@@ -249,6 +251,14 @@ verify_claim(ledger_id, claim, as_of?)
     needs_human_review      two rows fit, a person must pick
   Plus evidence rows, reasoning, next action, RBI turnaround deadline,
   and a reply in English and Hinglish.
+
+adjudicate_claim(ledger_id, claim, as_of?)
+  verify_claim, then append the verdict to a hash chained log.
+  Returns the verdict, the entry with its hash, any earlier claim for the
+  same amount and date, and the chain state.
+
+verify_claim_log(ledger_id)
+  Walks the chain: verifies or names the entry that was edited.
 
 find_payment(ledger_id, query, limit?)
   Candidates only, no verdict. For ambiguous claims or a person's review.
@@ -383,6 +393,7 @@ async function boot() {
   };
 
   await renderEvals();
+  await bootLedger();
 
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
@@ -395,3 +406,101 @@ boot().catch((err) => {
   console.error(err);
   document.body.insertAdjacentHTML('beforeend', `<pre style="margin:20px;color:#f08c86">${String(err.message || err)}</pre>`);
 });
+
+// ---------- claim ledger ----------
+const LOG_KEY = 'ledgerline.log.v1';
+let log = [];
+try { log = JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); } catch { log = []; }
+const saveLog = () => { try { localStorage.setItem(LOG_KEY, JSON.stringify(log)); } catch {} };
+
+async function renderLog() {
+  const table = $('#log-table');
+  table.innerHTML = '';
+  if (!log.length) {
+    table.appendChild(el('div', 'empty', 'No decisions recorded yet. Check a claim above, then record it.'));
+    $('#chain-status').innerHTML = '<span>chain empty</span>';
+    return;
+  }
+  const chain = await verifyChain(log);
+  const status = $('#chain-status');
+  status.innerHTML = '';
+  const pill = el('span', `status ${chain.ok ? 'good' : 'bad'}`);
+  pill.appendChild(el('i', 'dot'));
+  pill.appendChild(el('span', '', chain.ok ? `chain verified · ${chain.entries} entries` : `chain broken at entry ${chain.at}: ${chain.why}`));
+  status.appendChild(pill);
+  status.appendChild(el('span', '', 'head ')).appendChild(el('b', '', String(chain.head || '').slice(0, 16) + '…'));
+
+  const t = el('table', 'data');
+  t.innerHTML = '<thead><tr><th>#</th><th>Recorded</th><th>Verdict</th><th>Who owes</th><th>Hash</th><th></th></tr></thead>';
+  const tb = el('tbody');
+  for (const e of log) {
+    const tr = el('tr');
+    tr.appendChild(el('td', 'num', String(e.index)));
+    tr.appendChild(el('td', 'num', (e.at || '').replace('T', ' ').slice(0, 16)));
+    const st = el('td');
+    st.appendChild(el('span', `tag ${['refund_owed', 'duplicate_received'].includes(e.status) ? 'out' : e.status === 'no_payment_in_ledger' ? 'in' : ''}`, e.status.replace(/_/g, ' ')));
+    if (e.repeatOf !== null && e.repeatOf !== undefined) st.appendChild(el('span', 'tag out', ' repeat'));
+    tr.appendChild(st);
+    tr.appendChild(el('td', '', `${e.liability?.party || '—'}${e.liability?.amount ? ' · ' + formatINR(e.liability.amount) : ''}`));
+    tr.appendChild(el('td', 'num', String(e.hash).slice(0, 8) + '…'));
+    const act = el('td');
+    const dl = el('button', 'chip', 'Pack');
+    dl.type = 'button';
+    dl.onclick = () => downloadPack(e, chain);
+    act.appendChild(dl);
+    tr.appendChild(act);
+    tb.appendChild(tr);
+  }
+  t.appendChild(tb);
+  table.appendChild(t);
+}
+
+async function downloadPack(entry, chain) {
+  const res = await fetch('./api/pack', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ entry, chain, merchant: { name: 'Kettle & Co', account: 'XXXX4471' }, verdict: entry.__verdict || null }),
+  }).catch(() => null);
+  let markdown;
+  if (res && res.ok) {
+    const data = await res.json();
+    markdown = data.markdown;
+  } else {
+    markdown = `# Payment claim #${entry.index}\n\nVerdict: ${entry.status}\n\nHash: ${entry.hash}\nPrevious: ${entry.prev}\n`;
+  }
+  const blob = new Blob([markdown], { type: 'text/markdown' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `claim-${entry.index}-${entry.status}.md`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function recordVerdict(claimText) {
+  const text = claimText || $('#claim-input').value.trim();
+  if (!text || !state.ledger) return;
+  const asOf = $('#asof-input').value || state.asOf;
+  const verdict = verify(state.ledger, text, { asOf });
+  const repeat = findRepeat(log, verdict.claim);
+  const entry = await appendEntry(log, verdict, { repeatOf: repeat ? repeat.index : null });
+  entry.__verdict = verdict;
+  saveLog();
+  renderVerdict(verdict, $('#verdict'));
+  $('#verdict-empty').style.display = 'none';
+  await renderLog();
+}
+
+async function bootLedger() {
+  await renderLog();
+  $('#record-verdict').onclick = () => recordVerdict();
+  $('#record-repeat').onclick = () => {
+    const last = log[log.length - 1];
+    recordVerdict(last ? last.claim.text : $('#claim-input').value.trim());
+  };
+  $('#tamper-log').onclick = async () => {
+    if (!log.length) return;
+    log[0] = { ...log[0], status: 'payment_landed' };
+    await renderLog();
+  };
+  $('#reset-log').onclick = async () => { log = []; saveLog(); await renderLog(); };
+}

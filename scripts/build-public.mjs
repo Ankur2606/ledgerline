@@ -4,7 +4,7 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync, readdirSync } from 'nod
 
 mkdirSync('public/engine', { recursive: true });
 mkdirSync('public/statements', { recursive: true });
-for (const f of ['normalize.mjs', 'parse.mjs', 'claim.mjs', 'match.mjs', 'rules.mjs', 'verdict.mjs', 'ledger.mjs']) {
+for (const f of ['normalize.mjs', 'parse.mjs', 'claim.mjs', 'match.mjs', 'rules.mjs', 'verdict.mjs', 'ledger.mjs', 'claimlog.mjs', 'pack.mjs']) {
   cpSync(`core/${f}`, `public/engine/${f}`);
 }
 for (const f of readdirSync('data/statements')) cpSync(`data/statements/${f}`, `public/statements/${f}`);

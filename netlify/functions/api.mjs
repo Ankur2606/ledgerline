@@ -2,6 +2,8 @@
 // claim, so nothing is stored between requests.
 import { ingest, verify } from '../../core/ledger.mjs';
 import { runAgent } from '../../core/agent.mjs';
+import { appendEntry, verifyChain, findRepeat } from '../../core/claimlog.mjs';
+import { buildPack } from '../../core/pack.mjs';
 
 const json = (body, status = 200) => new Response(JSON.stringify(body, null, 2), {
   status,
@@ -48,7 +50,32 @@ export default async (req, context) => {
     return json(result);
   }
 
-  return json({ error: 'unknown endpoint', endpoints: ['/api/ingest', '/api/verify', '/api/agent', '/api/health'] }, 404);
+  if (path.endsWith('/adjudicate')) {
+    if (!body.statement_csv) return json({ error: 'statement_csv is required' }, 400);
+    if (!body.claim) return json({ error: 'claim is required' }, 400);
+    const ledger = ingest(String(body.statement_csv), { source: 'api' });
+    if (!ledger.ok) return json({ error: 'could not read that statement', detail: ledger.error }, 422);
+    const verdict = verify(ledger, String(body.claim), { asOf: body.as_of || new Date().toISOString().slice(0, 10) });
+    const log = Array.isArray(body.log) ? body.log : [];
+    const before = await verifyChain(log);
+    if (!before.ok) return json({ error: 'the supplied log does not verify', chain: before }, 409);
+    const repeat = findRepeat(log, verdict.claim);
+    const entry = await appendEntry(log, verdict, { repeatOf: repeat ? repeat.index : null });
+    const chain = await verifyChain(log);
+    return json({ verdict, entry, repeat, chain, log });
+  }
+
+  if (path.endsWith('/log-verify')) {
+    const log = Array.isArray(body.log) ? body.log : [];
+    return json(await verifyChain(log));
+  }
+
+  if (path.endsWith('/pack')) {
+    if (!body.verdict) return json({ error: 'verdict is required' }, 400);
+    return json(buildPack({ verdict: body.verdict, entry: body.entry || null, chain: body.chain || null, merchant: body.merchant || {} }));
+  }
+
+  return json({ error: 'unknown endpoint', endpoints: ['/api/ingest', '/api/verify', '/api/agent', '/api/adjudicate', '/api/log-verify', '/api/pack', '/api/health'] }, 404);
 };
 
-export const config = { path: ['/api/ingest', '/api/verify', '/api/agent', '/api/health'] };
+export const config = { path: ['/api/ingest', '/api/verify', '/api/agent', '/api/adjudicate', '/api/log-verify', '/api/pack', '/api/health'] };

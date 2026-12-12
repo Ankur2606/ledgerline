@@ -27,13 +27,15 @@ Ledgerline is that tool. It answers one question properly and refuses to answer 
 
 ## What it does
 
-Four MCP tools:
+Six MCP tools:
 
 | Tool | What it returns |
 | --- | --- |
 | `ingest_statement(statement_csv)` | Detects the layout (HDFC, ICICI, SBI, PhonePe), normalises dates, amounts and references, returns a ledger id with coverage and totals |
 | `verify_claim(ledger_id, claim)` | One of seven verdicts, the statement rows behind it, the reasoning, the next action, an RBI turnaround deadline where it applies, and a reply in English and Hinglish |
 | `find_payment(ledger_id, query)` | Candidate rows only, no verdict, for ambiguous claims or a human review |
+| `adjudicate_claim(ledger_id, claim)` | The same decision as `verify_claim`, then records it in a hash-chained log and flags a repeat claim |
+| `verify_claim_log(ledger_id)` | Walks the chain and says whether the record has been edited |
 | `ledger_stats(ledger_id)` | What the ledger can and cannot answer |
 
 The verdicts:
@@ -48,6 +50,16 @@ The verdicts:
 | `outside_statement_window` | The statement does not cover the claim date | pull a newer statement |
 | `needs_human_review` | Two rows fit about equally well | a person picks |
 
+Every verdict also carries **liability**: who owes what, how much, by when, and on what basis. A matcher tells you a row exists. A support team needs to know whether the business owes the customer 1,499 rupees or whether nobody owes anything and the customer's bank does.
+
+### The claim ledger
+
+A decision that cannot be audited is an opinion. `adjudicate_claim` appends each verdict to a hash chain: the entry hashes its own content plus the hash of the entry before it. Edit any past entry and the chain stops verifying, without anyone having to trust the tool that wrote it. `verify_claim_log` walks it. The same log makes repeat claims visible: the same customer claiming the same amount for the same date twice is obvious in a log and invisible to a stateless matcher.
+
+### Evidence packs
+
+One export per case: the verdict, the statement rows relied on, their references, the liability, the rule cited, and the chain hash. Markdown for a person filing a bank dispute or an Ombudsman complaint, JSON for a system.
+
 The important negative is `no_payment_in_ledger`. A failed UPI merchant payment is auto-reversed by the beneficiary bank under the RBI's turnaround-time framework, so refunding it pays out money the business never received, and the customer gets paid twice. Ledgerline refuses to do that, quotes the date the money is due back, and asks for the UTR instead.
 
 ## Run it
@@ -55,7 +67,7 @@ The important negative is `no_payment_in_ledger`. A failed UPI merchant payment 
 Nothing to install: no dependencies, Node 20+.
 
 ```bash
-node --test tests/*.test.mjs     # 12 tests
+node --test tests/*.test.mjs     # 19 tests
 node scripts/eval.mjs            # rebuild public/eval.json
 node scripts/dev-server.mjs      # http://localhost:8888
 node mcp/server.mjs              # MCP server on stdio
@@ -108,6 +120,16 @@ Matching, reversal pairing and turnaround dates are rules in code. The model wri
 
 The engine is dependency-free and isomorphic: the same files run in the browser playground, the Netlify functions and the MCP server.
 
+## Where this sits next to what already exists
+
+The space is not empty, and pretending otherwise would be dishonest.
+
+- Pruvz, Postcept and CertNode verify what an agent says it did against a billing or CRM system, and produce evidence packets. They assume an API to a system of record.
+- reconcile-mcp, payment-reconciliation-mcp and payments-ops-mcp reconcile a ledger against a bank or PSP export. They match rows.
+- Talvo and Phacet do PSP-to-bank reconciliation for companies with a payments stack.
+
+Ledgerline is aimed at the case none of them take: the customer's claim, not the agent's action; a bank statement export, not a processor API; and a market where a regulator, not the merchant, decides who owes the money and by when. An Indian SME running on a current account and a CSV export has no Stripe to read and no reconciliation pipeline, but it has UPI disputes, an RBI turnaround rule and a real liability.
+
 ## Evals
 
 89 labelled claims, six statement layouts, every verdict compared against the answer a careful person would give.
@@ -118,6 +140,17 @@ The engine is dependency-free and isomorphic: the same files run in the browser 
 | Held out (22 claims x 2 layouts) | 44 | 100% | 0% | 0% |
 
 Median verdict: 0.22 ms. It is a rule engine, so the number is boring and that is the point.
+
+What the ledger and pack layers are tested for, in `tests/ledger.test.mjs`:
+
+| Property | Test |
+| --- | --- |
+| Each entry commits to the one before it | chain links, head hash, entry count |
+| Editing a recorded verdict breaks the chain | flip one field, `verifyChain` reports the index and the reason |
+| The same claim twice is flagged | repeat index and identical flag |
+| A different amount is not a repeat | no false positive |
+| Liability names the right party | business owes on refund_owed, customer's bank owes on no_payment_in_ledger with the RBI deadline, nobody owes when already refunded |
+| The evidence pack carries the hash and the rule | markdown contains the reference, the row and the chain hash |
 
 Honest notes:
 
