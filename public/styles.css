@@ -268,6 +268,12 @@ footer a:hover { color: var(--text); }
   .evidence td { border: 0; padding: 0; }
   .evidence td:nth-child(1), .evidence td:nth-child(2), .evidence td:nth-child(3) { display: inline-block; margin-right: 10px; }
   .evidence td:nth-child(4) { padding-top: 6px; }
+  #log-table table.data thead { display: none; }
+  #log-table table.data, #log-table table.data tbody, #log-table table.data tr, #log-table table.data td { display: block; width: 100%; white-space: normal; }
+  #log-table table.data tr { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+  #log-table table.data td { padding: 2px 0; border: 0; }
+  #log-table table.data td:nth-child(1), #log-table table.data td:nth-child(2) { display: inline-block; width: auto; margin-right: 10px; }
+  #log-table table.data td:nth-child(5) { color: var(--dim); font-size: 11.5px; }
   .row { grid-template-columns: 1fr; }
   .facts { grid-template-columns: 1fr; gap: 12px; }
   .eval-grid, .steps { grid-template-columns: 1fr; }

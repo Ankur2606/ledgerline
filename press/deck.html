@@ -1,0 +1,116 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #e9eef5; background: #08090c; }
+.slide { width: 1280px; height: 720px; padding: 64px 72px; position: relative; overflow: hidden; page-break-after: always; background: #08090c; }
+.slide::before { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(700px 400px at 6% -10%, rgba(116,224,176,.16), transparent 62%),
+  radial-gradient(600px 380px at 96% 4%, rgba(182,164,255,.14), transparent 64%); }
+.slide > * { position: relative; }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+.mark { width: 26px; height: 26px; border-radius: 8px; background: conic-gradient(from 210deg,#74e0b0,#b6a4ff,#f2c078,#74e0b0); }
+.brand small { color: #6c7889; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+.eyebrow { color: #6c7889; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; margin: 54px 0 18px; }
+h1 { font-size: 54px; line-height: 1.06; letter-spacing: -.03em; font-weight: 600; max-width: 20ch; }
+h1 span { color: #74e0b0; }
+h2 { font-size: 38px; line-height: 1.1; letter-spacing: -.02em; font-weight: 600; max-width: 26ch; }
+.lede { color: #97a4b4; font-size: 19px; line-height: 1.5; max-width: 60ch; margin-top: 22px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+.grid.three { grid-template-columns: repeat(3, 1fr); }
+.card { border: 1px solid rgba(255,255,255,.10); border-radius: 16px; padding: 22px 24px; background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.014)); }
+.card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.card p { color: #97a4b4; font-size: 14.5px; line-height: 1.5; }
+.num { font-family: ui-monospace, Menlo, monospace; font-size: 40px; letter-spacing: -.03em; color: #e9eef5; }
+.num.good { color: #74e0b0; }
+.num.warn { color: #f2c078; }
+.mono { font-family: ui-monospace, Menlo, monospace; font-size: 14px; color: #cfe0d8; }
+.pill { display: inline-block; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(242,192,120,.35); background: rgba(242,192,120,.12); color: #f2c078; }
+.foot { position: absolute; left: 72px; right: 72px; bottom: 40px; display: flex; justify-content: space-between; color: #4d5766; font-size: 12px; }
+table { width: 100%; border-collapse: collapse; margin-top: 26px; font-size: 15px; }
+th { text-align: left; color: #6c7889; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 8px 12px 8px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+td { padding: 11px 12px 11px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+td.m { font-family: ui-monospace, Menlo, monospace; }
+.quote { border-left: 2px solid #74e0b0; padding-left: 18px; color: #cfe0d8; font-size: 18px; line-height: 1.55; margin-top: 26px; max-width: 62ch; }
+</style></head><body>
+
+<section class="slide">
+  <div class="brand"><span class="mark"></span> ledgerline <small>mcp</small></div>
+  <p class="eyebrow">Agent Stack 48 · Track 02 · Tools &amp; Toolkits for AI Agents</p>
+  <h1>Payment claims, settled with <span>evidence</span>.</h1>
+  <p class="lede">An MCP server that decides whether a customer's claim is supported by the merchant's own bank statement, who owes what, and by when — in a record that cannot be quietly edited.</p>
+  <div class="foot"><span>ledgerline-mcp.netlify.app</span><span>github.com/Ankur2606/ledgerline</span></div>
+</section>
+
+<section class="slide">
+  <div class="brand"><span class="mark"></span> ledgerline <small>mcp</small></div>
+  <p class="eyebrow">The problem</p>
+  <h2>Every support inbox in India gets the same message.</h2>
+  <div class="quote">"Paisa kat gaya, order nahi aaya."<br>Money left my account, the order never came.</div>
+  <div class="grid">
+    <div class="card"><h3>Refund and hope</h3><p>You pay out money the business may never have received. If the payment did fail, the customer's bank reverses it too, and they are paid twice.</p></div>
+    <div class="card"><h3>Refuse and escalate</h3><p>The fact that settles it is a row in the bank statement. Support cannot see it, so the customer escalates, files a chargeback, or goes to the Ombudsman.</p></div>
+  </div>
+  <div class="foot"><span>The answer exists. It has just never been a tool.</span><span>2</span></div>
+</section>
+
+<section class="slide">
+  <div class="brand"><span class="mark"></span> ledgerline <small>mcp</small></div>
+  <p class="eyebrow">What it does</p>
+  <h2>Seven verdicts. Every one carries liability.</h2>
+  <table>
+    <tr><th>Verdict</th><th>Who owes</th><th>What happens</th></tr>
+    <tr><td class="m">refund_owed</td><td>The business</td><td>Money is in the account, the order failed. Refund, with the original reference.</td></tr>
+    <tr><td class="m">already_refunded</td><td>Nobody</td><td>A matching refund already left the account. Give the date and reference.</td></tr>
+    <tr><td class="m">duplicate_received</td><td>The business</td><td>One payment arrived twice. Refund one.</td></tr>
+    <tr><td class="m">no_payment_in_ledger</td><td>The customer's bank</td><td>Never reached this account. Auto-reversal is due by the RBI deadline, not a refund from you.</td></tr>
+    <tr><td class="m">payment_landed</td><td>Nobody</td><td>The claim that it failed is not supported by the ledger.</td></tr>
+    <tr><td class="m">outside_statement_window</td><td>Unknown</td><td>The statement does not cover the date. Get the newer one.</td></tr>
+    <tr><td class="m">needs_human_review</td><td>Unknown</td><td>Two rows fit. A person picks before anyone is told what is owed.</td></tr>
+  </table>
+  <div class="foot"><span>Rules in code, not a model's opinion</span><span>3</span></div>
+</section>
+
+<section class="slide">
+  <div class="brand"><span class="mark"></span> ledgerline <small>mcp</small></div>
+  <p class="eyebrow">The proof</p>
+  <h2>Measured, including where it fails.</h2>
+  <div class="grid three">
+    <div class="card"><div class="num good">100%</div><p>on 89 labelled claims across six statement layouts, 312 runs</p></div>
+    <div class="card"><div class="num good">0%</div><p>of refunds promised with no evidence behind them</p></div>
+    <div class="card"><div class="num">0.22 ms</div><p>median verdict. Deterministic engine, no model call</p></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>The held-out set earned its keep</h3><p>Written after tuning, it first scored 77.3% and exposed three real bugs: a yearless date rolling back a year, a payment and its refund read as a tie, a double payment read as a tie. Fixed, documented, re-run.</p></div>
+    <div class="card"><h3>19 tests on the record layer</h3><p>Chain links, tamper detection, repeat claim positive and negative, liability mapping, evidence pack contents, and a known SHA-256 digest.</p></div>
+  </div>
+  <div class="foot"><span>Synthetic statements, invented customers, one fictional business. Said plainly in the README.</span><span>4</span></div>
+</section>
+
+<section class="slide">
+  <div class="brand"><span class="mark"></span> ledgerline <small>mcp</small></div>
+  <p class="eyebrow">How it works</p>
+  <h2>Six tools any agent can call.</h2>
+  <div class="grid">
+    <div class="card"><h3>ingest_statement</h3><p>HDFC, ICICI, SBI and PhonePe layouts detected from the header. Amounts to paise, dates to ISO, UTRs and UPI handles pulled out of the narration.</p></div>
+    <div class="card"><h3>verify_claim</h3><p>The customer message verbatim, English or Hinglish, in; verdict, evidence rows, liability, RBI deadline and a reply out.</p></div>
+    <div class="card"><h3>adjudicate_claim</h3><p>Same decision, then recorded in a hash chain so the case can be proven later and repeat claims surface.</p></div>
+    <div class="card"><h3>verify_claim_log · find_payment · ledger_stats</h3><p>Walk the chain, list candidates without deciding, and say what the ledger can and cannot answer.</p></div>
+  </div>
+  <div class="quote mono" style="margin-top:34px">entry 1 · hash ee93e20f… · prev d9b522d7… · chain verified · 2 entries</div>
+  <div class="foot"><span>Edit any past verdict and the chain stops verifying, without trusting the tool that wrote it</span><span>5</span></div>
+</section>
+
+<section class="slide">
+  <div class="brand"><span class="mark"></span> ledgerline <small>mcp</small></div>
+  <p class="eyebrow">Why this one, and not the others</p>
+  <h2>Every rival assumes a processor API. Indian SMEs have a CSV and a regulator.</h2>
+  <div class="grid">
+    <div class="card"><h3>Pruvz, Postcept, CertNode</h3><p>Verify what an agent says it did against a billing or CRM system. Excellent, and they need a system of record with an API.</p></div>
+    <div class="card"><h3>reconcile-mcp, payments-ops-mcp, ISO 20022 suites</h3><p>Reconcile a ledger against a bank or PSP feed. They match rows; they do not decide who owes the money.</p></div>
+    <div class="card"><h3>Talvo, Phacet</h3><p>PSP to bank reconciliation for companies that already run a payments stack.</p></div>
+    <div class="card"><h3>Ledgerline</h3><p>The customer's claim, not the agent's action. A statement export, not a processor API. A liability with a statutory deadline, not a matching row.</p></div>
+  </div>
+  <div class="foot"><span>ledgerline-mcp.netlify.app · github.com/Ankur2606/ledgerline · Apache-2.0</span><span>6</span></div>
+</section>
+
+</body></html>

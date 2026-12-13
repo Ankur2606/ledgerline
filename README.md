@@ -184,7 +184,8 @@ Turnaround times come from RBI/2019-20/67, DPSS.CO.PD No.629/02.01.014/2019-20 d
 | Working project | https://ledgerline-mcp.netlify.app |
 | Public repo | https://github.com/Ankur2606/ledgerline |
 | Demo video | https://ledgerline-mcp.netlify.app/ledgerline-demo.mp4 |
-| Cover image | `press/cover-1200x630.png` |
+| Cover image | https://ledgerline-mcp.netlify.app/cover.png (`press/cover-1200x630.png`) |
+| Presentation deck | https://ledgerline-mcp.netlify.app/ledgerline-deck.pdf (six slides) |
 | Architecture | the section above, plus `core/` which is small enough to read |
 
 ## Limitations

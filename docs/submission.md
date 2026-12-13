@@ -13,6 +13,8 @@
 - MCP endpoint: https://ledgerline-mcp.netlify.app/mcp
 - Repo: https://github.com/Ankur2606/ledgerline
 - Video: https://ledgerline-mcp.netlify.app/ledgerline-demo.mp4
+- Cover: https://ledgerline-mcp.netlify.app/cover.png
+- Deck: https://ledgerline-mcp.netlify.app/ledgerline-deck.pdf
 
 **Short description (about 60 words)**
 
