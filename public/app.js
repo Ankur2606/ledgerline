@@ -205,19 +205,19 @@ const CODE = {
 }
 
 // or point any MCP client at the hosted server:
-// POST https://ledgerline.netlify.app/mcp
+// POST https://ledgerline-mcp.netlify.app/mcp
 // tools: ingest_statement, verify_claim, adjudicate_claim,
 //        verify_claim_log, find_payment, ledger_stats`,
   },
   curl: {
     name: 'curl',
     text: `# load a statement
-curl -X POST https://ledgerline.netlify.app/api/ingest \\
+curl -X POST https://ledgerline-mcp.netlify.app/api/ingest \\
   -H 'content-type: application/json' \\
   -d '{"statement_csv":"Date,Narration,Withdrawal Amt.,Deposit Amt.,Closing Balance\\n12/11/2026,UPI-BLINKIT@YBL-412345678901-Payment,299.00,,10234.50"}'
 
 # check a claim against it
-curl -X POST https://ledgerline.netlify.app/api/verify \\
+curl -X POST https://ledgerline-mcp.netlify.app/api/verify \\
   -H 'content-type: application/json' \\
   -d '{"statement_csv":"...","claim":"paid 299 on 12 Nov, order failed, refund please","as_of":"2026-11-20"}'
 
@@ -341,7 +341,7 @@ async function renderEvals() {
   $('#fact-accuracy').textContent = `${(acc * 100).toFixed(0)}%`;
   const claimCount = document.querySelectorAll('#fact-accuracy + span');
   if (claimCount[0]) claimCount[0].textContent = `accuracy on ${totalCases} labelled claims`;
-  const evalLede = document.querySelector('#evals .section-head p');
+  const evalLede = document.querySelector('#evals .section-head .head-right p');
   if (evalLede) evalLede.textContent = `${totalCases} labelled claims across ${t.formats.length + h.formats.length} statement layouts, every verdict checked against the answer a careful person would give. Two sets: one the matcher was built against, one written afterwards to see whether it generalised.`;
   $('#fact-latency').textContent = `${t.latency.medianMs} ms`;
   $('#fact-unsafe').textContent = `${(Math.max(t.unsafeRefundRate, h.unsafeRefundRate) * 100).toFixed(0)}%`;
